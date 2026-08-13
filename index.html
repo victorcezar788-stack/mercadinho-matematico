@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercadinho Matemático</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .produto {
+            background: white;
+            padding: 15px;
+            margin: 10px auto;
+            max-width: 350px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #carrinho {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛒 Mercadinho Matemático</h1>
+
+    <h2>💰 Dinheiro: R$ <span id="dinheiro">100.00</span></h2>
+
+    <h2>Produtos</h2>
+
+    <div class="produto">
+        🍎 Maçã — R$ 2,00
+        <br>
+        <button onclick="adicionar(2)">Comprar</button>
+    </div>
+
+    <div class="produto">
+        🥛 Leite — R$ 5,00
+        <br>
+        <button onclick="adicionar(5)">Comprar</button>
+    </div>
+
+    <div class="produto">
+        🍞 Pão — R$ 4,00
+        <br>
+        <button onclick="adicionar(4)">Comprar</button>
+    </div>
+
+    <div class="produto">
+        🍫 Chocolate — R$ 6,00
+        <br>
+        <button onclick="adicionar(6)">Comprar</button>
+    </div>
+
+    <div id="carrinho">
+        <h2>🛍️ Carrinho</h2>
+
+        <p>Total: R$ <span id="total">0.00</span></p>
+
+        <button onclick="finalizarCompra()">
+            💵 Finalizar compra
+        </button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        let dinheiro = 100;
+        let total = 0;
+
+        function adicionar(preco) {
+
+            if (total + preco <= dinheiro) {
+                total += preco;
+
+                document.getElementById("total").textContent =
+                    total.toFixed(2);
+            } else {
+                alert("💸 Você não tem dinheiro suficiente!");
+            }
+        }
+
+        function finalizarCompra() {
+
+            let troco = dinheiro - total;
+
+            document.getElementById("resultado").textContent =
+                "Compra realizada! Seu troco é R$ " + troco.toFixed(2);
+
+            document.getElementById("dinheiro").textContent =
+                troco.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
